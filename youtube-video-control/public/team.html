@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pin Media - Team SOL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="font-['Be_Vietnam_Pro'] antialiased min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100">
+
+  <section class="py-6 sm:py-10 px-3 sm:px-6 mx-auto max-w-screen-xl">
+    <!-- TOPBAR TIÊU ĐỀ & NÚT THAO TÁC -->
+    <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4 mb-6 sm:mb-10 border-b pb-5 sm:pb-6 border-slate-200 dark:border-slate-800">
+      <div>
+        <p class="text-[10px] font-black tracking-widest text-indigo-600 dark:text-indigo-400 uppercase mb-1">PIN MEDIA WORKSPACE</p>
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">Team SOL</h1>
+        <p class="subtitle mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">Quản lý đội ngũ nhân sự & Tiến độ các kênh YouTube thuộc Team SOL</p>
+      </div>
+      
+      <!-- CỤM NÚT BẤM CÂN BẰNG & USER PROFILE -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        
+        <!-- 1. QUẢN LÝ VIDEO -->
+        <a href="/index.html" class="px-3.5 py-2 text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 text-slate-800 dark:text-slate-200 rounded-xl transition-all shadow-sm flex items-center gap-1.5">
+          <span>🎬 Quản Lý Video</span>
+        </a>
+
+        <!-- 2. CHẾ ĐỘ SÁNG / TỐI -->
+        <button type="button" id="themeToggleBtn" onclick="window.toggleTheme()" class="px-3.5 py-2 text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 text-slate-700 dark:text-slate-200 rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+          <span class="theme-icon">🌙</span>
+          <span class="theme-text hidden sm:inline">Chế độ tối</span>
+        </button>
+
+        <!-- 3. THÊM NHÂN SỰ (CHỈ ADMIN MỚI THẤY) -->
+        <button id="addTeamMemberBtn" onclick="openEditModal()" class="px-3.5 py-2 text-xs font-black bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white rounded-xl shadow-md transition-all active:scale-95">
+          + Thêm
+        </button>
+
+        <!-- CỤM USER PROFILE (CLICK AVATAR ĐỂ SỬA THÔNG TIN CÁ NHÂN) -->
+<div class="user-profile-badge flex items-center gap-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1.5 pl-3.5 pr-1.5 rounded-full shadow-sm ml-auto sm:ml-0">
+  <!-- Tên & Tag Chức vụ -->
+  <div class="text-right leading-tight">
+    <strong id="userNameHeader" class="block text-xs font-black text-slate-900 dark:!text-white">---</strong>
+    <small id="userRoleTag" class="text-[9px] text-indigo-600 dark:text-indigo-400 font-extrabold uppercase tracking-wider block">STAFF</small>
+  </div>
+
+  <!-- Nút Đăng xuất -->
+  <button onclick="window.logoutUser()" class="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-full transition-colors" title="Đăng xuất">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+      <polyline points="16 17 21 12 16 7"></polyline>
+      <line x1="21" y1="12" x2="9" y2="12"></line>
+    </svg>
+  </button>
+
+  <!-- Avatar ngoài cùng - CLICK VÀO ĐỂ SỬA THÔNG TIN CÁ NHÂN -->
+  <img id="userAvatarHeader" 
+       onclick="window.openMyProfileModal()" 
+       src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/bonnie-green.png" 
+       class="w-8 h-8 rounded-full object-cover border border-indigo-500/30 flex-shrink-0 cursor-pointer hover:scale-105 transition-transform" 
+       title="Click để sửa thông tin tài khoản" 
+       alt="Avatar">
+</div>
+
+      </div>
+    </div>
+
+    <!-- DANH SÁCH THẺ PROFILE CARD NHÂN SỰ -->
+<div id="teamGrid" class="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+  <!-- JS Render các Profile Card ở đây -->
+</div>
+  </section>
+
+  <!-- MODAL SỬA THÔNG TIN -->
+  <dialog id="editTeamDialog" class="channel-dialog p-0 border-0 rounded-2xl sm:rounded-3xl w-[95%] max-w-md shadow-2xl backdrop:bg-slate-950/80 dark:bg-slate-900">
+    <div class="p-4 sm:p-6 bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-100 dark:border-slate-800 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
+        <h3 class="text-base font-black text-slate-900 dark:text-white" id="modalTitle">Chỉnh sửa Nhân sự</h3>
+        <button type="button" onclick="document.getElementById('editTeamDialog').close()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-bold text-lg p-1">✕</button>
+      </div>
+
+      <form id="teamForm" class="space-y-4">
+        <input type="hidden" id="staffId">
+        
+        <div class="flex flex-col items-center justify-center p-3 sm:p-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-700 text-center">
+          <div class="relative w-16 h-16 sm:w-20 sm:h-20 mb-2 sm:mb-3 rounded-2xl overflow-hidden border-2 border-indigo-500/30 shadow-md">
+            <img id="avatarPreview" src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/bonnie-green.png" class="w-full h-full object-cover" alt="Avatar Preview">
+          </div>
+          <input type="hidden" id="staffAvatar">
+          <label class="px-3 py-1.5 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 hover:border-indigo-500 text-slate-700 dark:text-slate-200 text-xs font-bold rounded-xl shadow-sm cursor-pointer">
+            📷 Tải ảnh mới
+            <input type="file" id="avatarFileInput" accept="image/*" class="hidden">
+          </label>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-slate-400 uppercase tracking-wider mb-1">Tên Nhân sự (Staff)</label>
+          <input type="text" id="staffName" required placeholder="Nhập tên nhân sự..." class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-800 dark:text-white focus:outline-none focus:border-indigo-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-slate-400 uppercase tracking-wider mb-1">Chức vụ (Role)</label>
+          <input type="text" id="staffRole" required placeholder="Nhập chức vụ..." class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-800 dark:text-white focus:outline-none focus:border-indigo-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-slate-400 uppercase tracking-wider mb-1">Mô tả công việc</label>
+          <textarea id="staffDesc" rows="3" placeholder="Mô tả công việc..." class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-semibold text-slate-800 dark:text-white focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <button type="button" onclick="document.getElementById('editTeamDialog').close()" class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs rounded-xl">Hủy</button>
+          <button type="submit" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md">Lưu Thay Đổi</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MODAL XEM HỒ SƠ & AVATAR CHI TIẾT -->
+  <dialog id="avatarViewModal" class="channel-dialog p-0 border-0 rounded-2xl sm:rounded-3xl w-[92%] max-w-sm shadow-2xl backdrop:bg-slate-950/80 dark:bg-slate-900">
+    <div class="p-5 sm:p-6 bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl text-center relative">
+      <button type="button" onclick="document.getElementById('avatarViewModal').close()" class="absolute top-3 right-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-bold text-lg p-2">✕</button>
+      
+      <div class="relative w-36 h-36 sm:w-44 sm:h-44 mx-auto mb-3 sm:mb-4 rounded-2xl overflow-hidden border-2 border-indigo-500/30 shadow-lg">
+        <img id="avatarLargePreview" src="" class="w-full h-full object-cover" alt="Avatar Large">
+      </div>
+
+      <div id="avatarViewName" class="mb-4"></div>
+      <div id="avatarChangeActions" class="flex flex-wrap justify-center gap-2"></div>
+    </div>
+  </dialog>
+
+  <script src="/js/team.js"></script>
+</body>
+</html>

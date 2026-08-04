@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pin Media - Quản lý Tiến độ Video</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    }
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/profile.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="module" src="/js/workspace.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/vn.js"></script>
+</head>
+<body class="font-['Be_Vietnam_Pro'] antialiased min-h-screen">
+
+  <div class="app-shell">
+    <!-- SIDEBAR BÊN TRÁI -->
+    <aside class="sidebar">
+      <a class="brand" href="/team.html">
+        <div class="brand-mark">P</div>
+        <div>
+          <strong>Pin Media</strong>
+          <small>Channel Workspace</small>
+        </div>
+      </a>
+      
+      <div class="nav-label">NAVIGATION</div>
+      <a class="nav-item cursor-pointer" href="/team.html">
+        <span>&larr; Đội ngũ Our Team</span>
+      </a>
+      <a class="nav-item active mt-2" href="/index.html">
+        <span>Quản Lý Video</span>
+      </a>
+    </aside>
+
+    <main class="page">
+      <!-- TOPBAR TIÊU ĐỀ & USER BADGE -->
+      <div class="topbar flex justify-between items-center pb-6 mb-6 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <p class="eyebrow text-[10px] font-black tracking-widest text-indigo-600 dark:text-indigo-400 uppercase mb-1">PIN MEDIA WORKSPACE</p>
+          <h1 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Quản Lý Tiến Độ Video</h1>
+          <p class="subtitle text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Quản lý các kênh YouTube & đợt xử lý tiến độ video</p>
+        </div>
+
+        <div class="topbar-actions flex items-center gap-3">
+          <!-- THEME TOGGLE BUTTON -->
+          <button type="button" class="theme-toggle-btn px-3 py-2 text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-700 dark:text-slate-200 hover:border-indigo-500 transition-all shadow-sm" onclick="window.toggleTheme()">
+            <span id="themeIcon">🌙</span> <span id="themeText">Chế độ tối</span>
+          </button>
+
+          <!-- NÚT THÊM KÊNH MỚI (ADMIN CHỈ ĐƯỢC THẤY) -->
+          <button class="button primary px-4 py-2 text-xs font-black bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white rounded-xl shadow-md transition-all active:scale-95" id="openCreate" onclick="window.openCreateChannelModal()">
+            + Thêm Kênh Mới
+          </button>
+
+          <!-- USER BADGE CONTAINER -->
+          <div class="user-badge-container flex items-center gap-2.5 bg-white dark:bg-slate-800/90 px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700/80 shadow-sm transition-all">
+            <img id="userAvatarHeader" 
+                 onclick="window.location.href='/team.html'" 
+                 src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/bonnie-green.png" 
+                 class="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-slate-600 cursor-pointer hover:scale-105 transition-transform" 
+                 title="Xem Đội ngũ Our Team" alt="Avatar">
+            <div class="leading-tight">
+              <strong id="userNameHeader" class="block text-xs font-bold text-slate-800 dark:text-white">Admin</strong>
+              <span id="userRoleTag" class="text-[9px] font-extrabold text-purple-600 dark:text-purple-400 uppercase tracking-wider block">ADMIN</span>
+            </div>
+            <button type="button" onclick="window.logoutUser()" class="btn-logout-compact ml-1 px-2.5 py-1 text-[11px] font-bold bg-slate-100 dark:bg-slate-900/80 hover:bg-red-50 dark:hover:bg-rose-900/50 text-slate-600 dark:text-slate-300 hover:text-red-600 dark:hover:text-rose-300 rounded-lg transition-all border border-transparent dark:border-slate-700" title="Đăng xuất">
+              🚪 Đăng xuất
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 1: BẢNG TIẾN ĐỘ VÀ ĐỐI SOÁT THEO KHOẢNG THỜI GIAN -->
+      <section class="daily-progress-section">
+        <div class="daily-header">
+          <div class="daily-title">
+            <span>TIẾN ĐỘ VÀ ĐỐI SOÁT THEO KHOẢNG THỜI GIAN</span>
+          </div>
+          <button type="button" class="date-range-trigger" id="dateRangeTriggerBtn" onclick="window.toggleDatePopover()">
+            <span id="dateRangeDisplayLabel">Hôm nay</span>
+            <span style="font-size: 10px;">▼</span>
+          </button>
+        </div>
+
+        <div class="date-picker-popover" id="datePickerPopover">
+          <div class="preset-group">
+            <span class="preset-label">Xem nhanh theo ngày</span>
+            <div class="preset-btns">
+              <button type="button" class="btn-chip active" id="btnToday" onclick="window.applyPresetRange('today')">Hôm nay</button>
+              <button type="button" class="btn-chip" id="btnYesterday" onclick="window.applyPresetRange('yesterday')">Hôm qua</button>
+              <button type="button" class="btn-chip" onclick="window.applyPresetRange('thisMonth')">Tháng này</button>
+              <button type="button" class="btn-chip" onclick="window.applyPresetRange('lastMonth')">Tháng trước</button>
+            </div>
+          </div>
+          <div class="custom-range-inputs">
+            <div><span class="preset-label">Từ ngày</span><input type="text" id="rangeStartDate" placeholder="dd/mm/yyyy"></div>
+            <div><span class="preset-label">Đến ngày</span><input type="text" id="rangeEndDate" placeholder="dd/mm/yyyy"></div>
+          </div>
+          <div class="popover-footer">
+            <span id="rangeDaysCount" style="font-size: 11px; font-weight: 700; color: #64748b;">Phạm vi: 1 ngày</span>
+            <div style="display: flex; gap: 6px;">
+              <button type="button" class="button secondary" style="min-height: 30px; padding: 4px 10px; font-size: 11px;" onclick="window.toggleDatePopover(false)">Hủy</button>
+              <button type="button" class="button primary" style="min-height: 30px; padding: 4px 10px; font-size: 11px;" onclick="window.toggleDatePopover(false)">Áp dụng</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 50px; text-align: center;">STT</th>
+                <th>KÊNH YOUTUBE & STAFF</th>
+                <th style="text-align: center;">CHỈ TIÊU / NGÀY</th>
+                <th style="text-align: center;" id="thTargetToday">TARGET CUỐI NGÀY</th>
+                <th style="text-align: center;">TARGET CUỐI ĐỢT</th>
+                <th style="text-align: center;">XÁC NHẬN TIẾN ĐỘ (CHECKLIST)</th>
+              </tr>
+            </thead>
+            <tbody id="dailyProgressRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 2: DANH SÁCH KÊNH & CÁC ĐỢT XỬ LÝ -->
+      <section class="channels-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Danh sách kênh & Các đợt xử lý</h2>
+            <p id="resultCount">0 kênh</p>
+          </div>
+          <button type="button" class="btn-refresh" id="refreshList" onclick="window.auditAndRefreshData()">
+            <span class="refresh-icon">🔄</span>
+            <span>Làm mới dữ liệu</span>
+          </button>
+        </div>
+
+        <div class="filters">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="query" placeholder="Tìm tên kênh, handle, Channel ID...">
+          </div>
+
+          <select id="networkFilter" class="filter-select-compact">
+            <option value="">Net: Tất cả</option>
+          </select>
+
+          <select id="teamFilter" class="filter-select-compact">
+            <option value="">Team: Tất cả</option>
+            <option value="SOL">SOL</option>
+            <option value="LK">LK</option>
+            <option value="RIT">RIT</option>
+            <option value="MEL">MEL</option>
+          </select>
+
+          <select id="staffFilter" class="filter-select-compact">
+            <option value="">Staff: Tất cả</option>
+          </select>
+
+          <select id="statusFilter" class="filter-select-compact">
+            <option value="">Status: Tất cả</option>
+            <option value="running">RUNNING</option>
+            <option value="earning">EARNING</option>
+            <option value="stop">STOP</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 50px; text-align: center;">STT</th>
+                <th>KÊNH YOUTUBE & STAFF</th>
+                <th style="text-align: center;">TRẠNG THÁI KÊNH</th>
+                <th style="text-align: center;">PUBLIC HIỆN TẠI</th>
+                <th style="text-align: center;">VIDEO RIÊNG TƯ</th>
+                <th style="text-align: center;">TARGET CUỐI NGÀY</th>
+                <th style="text-align: center;">TARGET KẾT THÚC ĐỢT</th>
+                <th style="text-align: center;">LỊCH SỬ ĐỢT</th>
+                <th style="text-align: center;">XÁC THỰC OAUTH</th>
+                <th style="text-align: right;">THAO TÁC</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination-footer">
+          <div class="pagination-info" id="paginationInfo">0 kênh — Trang 1/1</div>
+          <div class="pagination-controls" id="paginationControls"></div>
+        </div>
+
+        <div id="emptyState" hidden class="p-8 text-center text-slate-400 font-semibold text-sm">
+          Không tìm thấy kênh phù hợp với bộ lọc.
+          <button type="button" class="ml-2 font-black text-indigo-600 dark:text-indigo-400 hover:underline" id="emptyCreateBtn" onclick="window.openCreateChannelModal()">+ Thêm kênh mới</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL THÊM / SỬA KÊNH -->
+  <div id="channelModal" class="hidden fixed inset-0 z-[999999] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl w-[600px] max-w-full overflow-hidden transition-all text-slate-900 dark:text-white">
+      <div class="flex justify-between items-center bg-indigo-600 px-6 py-4 text-white">
+        <h3 id="dialogTitle" class="text-base font-black tracking-tight">Thêm kênh mới</h3>
+        <button type="button" onclick="window.closeChannelModal()" class="w-8 h-8 hover:bg-white/20 text-white font-extrabold rounded-xl grid place-items-center text-sm transition-all">✕</button>
+      </div>
+
+      <div class="p-6 max-h-[85vh] overflow-y-auto space-y-4">
+        <form id="channelForm" class="space-y-4">
+          <input type="hidden" id="recordId">
+          <input type="hidden" id="avatarUrl">
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">Link YouTube hoặc Channel ID / Handle</label>
+            <div class="flex gap-2">
+              <input type="text" id="url" placeholder="https://www.youtube.com/channel/..." required class="flex-1 px-4 py-2.5 text-xs bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-slate-900 dark:text-white">
+              <button type="button" id="lookupButton" class="px-4 py-2.5 text-xs font-bold bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-xl transition-all whitespace-nowrap">Tải dữ liệu API</button>
+            </div>
+          </div>
+
+          <div id="metadataPreview" class="hidden items-center gap-3.5 bg-slate-50 dark:bg-slate-800/50 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700/60">
+            <img id="prevAvatar" src="https://via.placeholder.com/48" alt="Avatar" class="w-12 h-12 rounded-xl object-cover border border-slate-200 dark:border-slate-700">
+            <div>
+              <h4 id="prevTitle" class="text-sm font-black text-slate-900 dark:text-white leading-tight">Tên kênh</h4>
+              <p id="prevStats" class="text-xs text-slate-500 dark:text-slate-400 font-semibold mt-1">0 Video công khai | 0 Video riêng tư</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3.5">
+            <div><label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Tên Kênh</label><input type="text" id="title" required class="w-full px-3.5 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-slate-900 dark:text-white"></div>
+            <div><label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Handle Kênh</label><input type="text" id="handle" class="w-full px-3.5 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-slate-900 dark:text-white"></div>
+            <div><label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Channel ID</label><input type="text" id="channelId" class="w-full px-3.5 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-slate-900 dark:text-white"></div>
+            <div><label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Network / Công ty</label><input type="text" id="network" class="w-full px-3.5 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-slate-900 dark:text-white"></div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Team</label>
+              <select id="team" class="w-full px-3.5 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-slate-900 dark:text-white">
+                <option value="SOL">SOL</option><option value="LK">LK</option><option value="RIT">RIT</option><option value="MEL">MEL</option>
+              </select>
+            </div>
+            <div><label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Staff phụ trách</label><input type="text" id="staff" required class="w-full px-3.5 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-slate-900 dark:text-white"></div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Trạng thái kênh</label>
+              <select id="status" class="w-full px-3.5 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-slate-900 dark:text-white">
+                <option value="running">RUNNING</option><option value="earning">EARNING</option><option value="stop">STOP</option>
+              </select>
+            </div>
+            <div><label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Số lượng video đăng / ngày</label><input type="number" id="dailyUpload" value="1" min="0" required class="w-full px-3.5 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-center text-slate-900 dark:text-white"></div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Mốc giờ đăng video trong ngày</label>
+              <select id="uploadHour" class="w-full px-3.5 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-slate-900 dark:text-white">
+                <option value="6">06:00 Sáng</option><option value="12">12:00 Trưa</option><option value="18" selected>18:00 Chiều</option><option value="21">21:00 Tối</option>
+              </select>
+            </div>
+            <div><label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Tổng số Video Public (gốc)</label><input type="number" id="totalVideos" value="0" min="0" required class="w-full px-3.5 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-center text-slate-900 dark:text-white"></div>
+            <div><label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Số Video Private (gốc)</label><input type="number" id="basePrivate" value="0" min="0" required class="w-full px-3.5 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-center text-slate-900 dark:text-white"></div>
+          </div>
+
+          <div class="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <button type="button" onclick="window.closeChannelModal()" class="px-5 py-2.5 text-xs font-black bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl transition-all">Hủy</button>
+            <button type="submit" class="px-6 py-2.5 text-xs font-black bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-md transition-all active:scale-95">Lưu thông tin</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL XEM LỊCH SỬ ĐỢT XỬ LÝ (MỘT KHỐI DUY NHẤT LẠI CHUẨN MÀU SÁNG/TỐI) -->
+  <div id="historyDialog" class="hidden fixed inset-0 z-[999999] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl w-[760px] max-w-full overflow-hidden transition-all text-slate-900 dark:text-white">
+      <div class="p-6">
+        
+        <header class="flex justify-between items-start border-b border-slate-100 dark:border-slate-800 pb-4 mb-5">
+          <div>
+            <h2 id="histChannelTitle" class="m-0 text-lg font-black text-slate-900 dark:text-white leading-tight">Kênh: --</h2>
+            <p id="histChannelStaff" class="text-xs font-bold text-slate-500 dark:text-slate-400 mt-1">Staff phụ trách: --</p>
+          </div>
+          <button type="button" onclick="window.closeHistoryModal()" class="w-8 h-8 bg-slate-100 hover:bg-rose-500 dark:bg-slate-800 dark:hover:bg-rose-600 text-slate-600 dark:text-slate-300 hover:text-white font-extrabold rounded-xl grid place-items-center text-xs transition-all shadow-sm">✕</button>
+        </header>
+
+        <div class="grid grid-cols-2 gap-4 mb-5">
+          <div class="bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/50 rounded-2xl p-4">
+            <span class="text-[10px] font-black text-blue-700 dark:text-blue-400 uppercase block mb-1 tracking-wider">TARGET CUỐI NGÀY HÔM NAY</span>
+            <strong id="targetTodayDisplay" class="text-2xl font-black text-blue-900 dark:text-blue-200">0 Video</strong>
+          </div>
+          <div class="bg-purple-50/80 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800/50 rounded-2xl p-4">
+            <span class="text-[10px] font-black text-purple-700 dark:text-purple-400 uppercase block mb-1 tracking-wider">PUBLIC KHI KẾT THÚC ĐỢT</span>
+            <strong id="targetEndPhaseDisplay" class="text-2xl font-black text-purple-900 dark:text-purple-200">0 Video</strong>
+          </div>
+        </div>
+
+        <form id="phaseForm" class="bg-slate-50 dark:bg-slate-800/40 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/60 mb-5">
+          <input type="hidden" id="histChannelKey">
+          <strong class="text-[11px] uppercase text-indigo-600 dark:text-indigo-400 block mb-3 font-black tracking-wider">TẠO ĐỢT XỬ LÝ MỚI CHO KÊNH</strong>
+          
+          <div class="grid grid-cols-4 gap-3 mb-3.5">
+            <div><span class="block mb-1 text-[10px] font-bold text-slate-500 dark:text-slate-400">Từ ngày</span><input type="text" id="phaseStart" placeholder="dd/mm/yyyy" required class="w-full px-3 py-2 text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-slate-900 dark:text-white"></div>
+            <div><span class="block mb-1 text-[10px] font-bold text-slate-500 dark:text-slate-400">Đến ngày</span><input type="text" id="phaseEnd" placeholder="dd/mm/yyyy" required class="w-full px-3 py-2 text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-slate-900 dark:text-white"></div>
+            <div><span class="block mb-1 text-[10px] font-bold text-slate-500 dark:text-slate-400 text-center">Private / Ngày</span><input type="number" id="phasePrivate" min="0" value="0" required class="w-full px-3 py-2 text-xs font-black bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-center text-slate-900 dark:text-white"></div>
+            <div><span class="block mb-1 text-[10px] font-bold text-slate-500 dark:text-slate-400 text-center">Xóa / Ngày</span><input type="number" id="phaseDelete" min="0" value="0" required class="w-full px-3 py-2 text-xs font-black bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl outline-none text-center text-slate-900 dark:text-white"></div>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 text-xs font-black bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl transition-all shadow-md active:scale-95">Tạo đợt mới</button>
+        </form>
+
+        <div class="border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-slate-900/80 overflow-hidden">
+          <table class="w-full text-left border-collapse min-w-[620px]">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800 text-[10px] font-black uppercase tracking-wider">
+                <th class="p-3.5">TỪ NGÀY</th>
+                <th class="p-3.5">ĐẾN NGÀY</th>
+                <th class="p-3.5 text-center">THỜI GIAN</th>
+                <th class="p-3.5 text-center">PRIVATE/NGÀY</th>
+                <th class="p-3.5 text-center">XÓA/NGÀY</th>
+                <th class="p-3.5 text-center">TỔNG CẦN</th>
+                <th class="p-3.5 text-right">THAO TÁC</th>
+              </tr>
+            </thead>
+            <tbody id="histPhasesTbody" class="text-xs divide-y divide-slate-100 dark:divide-slate-800/60 text-slate-800 dark:text-slate-200"></tbody>
+          </table>
+        </div>
+
+        <div class="text-right mt-5">
+          <button type="button" onclick="window.closeHistoryModal()" class="px-6 py-2.5 text-xs font-black bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-xl transition-all">Đóng</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="/js/profile.js"></script>
+  <script src="/js/workspace.js"></script>
+</body>
+</html>

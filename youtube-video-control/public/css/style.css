@@ -1,0 +1,1278 @@
+/* ==========================================================================
+   1. SYSTEM VARIABLES & BASE STYLES
+   ========================================================================== */
+:root {
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --line: #e2e8f0;
+  --indigo: #4f46e5;
+  --blue: #2563eb;
+  font-family: "Be Vietnam Pro", Inter, Arial, sans-serif;
+  color: var(--text-main);
+  background: var(--bg-main);
+}
+
+* { box-sizing: border-box; }
+
+body { 
+  margin: 0; 
+  min-width: 320px; 
+  background-color: var(--bg-main); 
+  color: var(--text-main); 
+  overflow-x: hidden; 
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button, input, select, textarea { font: inherit; }
+
+/* ==========================================================================
+   2. APP LAYOUT & SIDEBAR
+   ========================================================================== */
+.app-shell { min-height: 100vh; display: flex; flex-direction: row; }
+
+.sidebar { 
+  position: sticky; top: 0; align-self: flex-start; width: 250px; height: 100vh; 
+  padding: 26px 12px 18px; 
+  background: var(--bg-card); 
+  border-right: 1px solid var(--line); 
+  display: flex; flex-direction: column; flex-shrink: 0; z-index: 10; 
+}
+
+.brand { display: flex; align-items: center; gap: 11px; padding: 8px 14px 26px; color: var(--text-main); text-decoration: none; }
+.brand-mark { 
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; 
+  color: #fff; background: linear-gradient(135deg, var(--blue), var(--indigo)); font-weight: 800; 
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25); 
+}
+.brand strong { display: block; font-size: 15px; letter-spacing: -0.3px; color: var(--text-main); }
+.brand small { display: block; margin-top: 2px; color: var(--text-muted); font-size: 10px; font-weight: 600; }
+
+.nav-label { margin: 23px 14px 8px; color: #94a3b8; font-weight: 800; font-size: 10px; letter-spacing: 0.7px; }
+.nav-item { 
+  display: flex; align-items: center; gap: 11px; margin: 3px 0; padding: 11px 14px; 
+  border-radius: 10px; color: #475569; text-decoration: none; font-size: 13px; font-weight: 700; 
+  transition: all 0.2s ease; 
+}
+.nav-item:hover { background: #f1f5f9; color: var(--blue); transform: translateX(3px); }
+.nav-item.active { background: #eeeafe; color: var(--indigo); }
+
+.page { width: calc(100% - 250px); max-width: 1660px; padding: 32px clamp(16px, 3vw, 40px) 40px; min-width: 0; position: relative; }
+.topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+.eyebrow { margin: 0 0 4px; color: var(--indigo); font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+.topbar h1 { margin: 0; font-size: 26px; line-height: 1.2; letter-spacing: -0.5px; color: var(--text-main); font-weight: 800; }
+.subtitle { margin: 6px 0 0; color: var(--text-muted); font-size: 13px; font-weight: 600; }
+
+/* ==========================================================================
+   3. BUTTONS & HOVER EFFECTS
+   ========================================================================== */
+.button, button {
+  border: none; border-radius: 10px; padding: 8px 16px; min-height: 38px;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.button.primary { 
+  color: #ffffff; 
+  background: linear-gradient(135deg, var(--indigo) 0%, var(--blue) 100%); 
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25); 
+}
+.button.primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4); }
+.button.primary:active { transform: translateY(0) scale(0.98); }
+
+.button.secondary { 
+  border: 1.5px solid #cbd5e1; background: var(--bg-card); color: #334155; 
+}
+.button.secondary:hover { border-color: var(--indigo); color: var(--indigo); background: #f5f3ff; transform: translateY(-1.5px); }
+
+.theme-toggle-btn {
+  background: var(--bg-card); border: 1.5px solid #cbd5e1; color: var(--text-main);
+  padding: 8px 14px; border-radius: 12px; font-weight: 700; font-size: 12px;
+}
+.theme-toggle-btn:hover { border-color: var(--indigo); color: var(--indigo); transform: translateY(-1.5px); }
+
+.action-btn-edit { background: #fef3c7; color: #d97706; border: 1px solid #fde68a; border-radius: 8px; padding: 4px 10px; font-size: 11px; font-weight: 800; cursor: pointer; transition: all 0.2s; }
+.action-btn-edit:hover { background: #d97706; color: #ffffff; transform: translateY(-1px); }
+
+.action-btn-delete { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; border-radius: 8px; padding: 4px 10px; font-size: 11px; font-weight: 800; cursor: pointer; transition: all 0.2s; }
+.action-btn-delete:hover { background: #dc2626; color: #ffffff; transform: translateY(-1px); }
+
+/* ==========================================================================
+   4. PANELS, POPOVER & FILTERS
+   ========================================================================== */
+.daily-progress-section {
+  position: relative;
+  background: var(--bg-card);
+  border: 1.5px solid var(--line);
+  border-left: 5px solid var(--indigo);
+  border-radius: 20px; padding: 22px; margin-bottom: 28px;
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.05);
+}
+
+.daily-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9; }
+.daily-title span { font-size: 14px; font-weight: 800; color: var(--text-main); }
+
+.date-range-trigger {
+  display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 12px;
+  border: 1.5px solid #cbd5e1; background: var(--bg-card); font-weight: 700; font-size: 12px; color: var(--text-main); cursor: pointer; transition: all 0.2s ease;
+}
+.date-range-trigger:hover { border-color: var(--indigo); color: var(--indigo); background: #f5f3ff; }
+
+/* FIX LỖI POPPER NGÀY THÁNG TRÀN BẢNG */
+.date-picker-popover {
+  position: absolute; right: 20px; top: 65px; z-index: 999;
+  background: var(--bg-card); border: 1.5px solid var(--line); border-radius: 16px;
+  padding: 18px; width: 420px; max-width: calc(100vw - 32px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  display: none; opacity: 0; pointer-events: none; transition: all 0.2s ease;
+}
+.date-picker-popover.active { display: block; opacity: 1; pointer-events: auto; }
+
+.preset-group { margin-bottom: 14px; }
+.preset-label { display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px; }
+.preset-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn-chip {
+  padding: 5px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: var(--bg-card);
+  font-size: 11px; font-weight: 700; color: var(--text-main); cursor: pointer; transition: all 0.2s;
+}
+.btn-chip:hover, .btn-chip.active { background: var(--indigo); color: #ffffff; border-color: var(--indigo); }
+
+.custom-range-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.custom-range-inputs input {
+  width: 100%; height: 34px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px; outline: none;
+}
+
+.popover-footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 12px; }
+
+.channels-panel {
+  background: var(--bg-card);
+  border: 1.5px solid var(--line);
+  border-top: 4px solid var(--blue);
+  border-radius: 20px; box-shadow: 0 12px 32px rgba(37, 99, 235, 0.05); overflow: hidden;
+}
+
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px 14px; border-bottom: 1px solid #f1f5f9; }
+.panel-heading h2 { margin: 0; font-size: 17px; color: var(--text-main); font-weight: 800; }
+.panel-heading p { margin: 2px 0 0; color: var(--text-muted); font-size: 12px; font-weight: 700; }
+
+.filters { display: flex; align-items: center; gap: 8px; padding: 16px 20px; flex-wrap: wrap; }
+.search-box, .filter-select-compact {
+  height: 36px; min-width: 120px; border: 1.5px solid #cbd5e1; border-radius: 10px; background: var(--bg-card); color: var(--text-main); padding: 0 10px; font-size: 12px; font-weight: 700; outline: none; transition: all 0.2s ease;
+}
+.search-box input { background: transparent; color: var(--text-main); border: none; outline: none; width: 100%; }
+.search-box:focus-within, .filter-select-compact:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+
+/* ==========================================================================
+   5. TABLES & HOVER ROW
+   ========================================================================== */
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; min-width: 1050px; border-collapse: collapse; font-size: 12px; }
+
+th {
+  background: #f8fafc; color: #334155; font-weight: 800; font-size: 11px; 
+  text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 2px solid var(--line); padding: 14px 16px; text-align: left;
+}
+
+td { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; color: var(--text-main); vertical-align: middle; font-weight: 600; }
+
+.clickable-row { cursor: pointer; transition: all 0.2s ease; }
+.clickable-row:hover { background-color: #f0f7ff; }
+
+.channel-identity { display: inline-flex; align-items: center; gap: 12px; padding: 4px 8px; border-radius: 12px; transition: all 0.2s ease; }
+.clickable-row:hover .channel-identity { transform: translateX(4px); }
+
+.channel-avatar-image, .channel-avatar-placeholder {
+  width: 38px; height: 38px; border-radius: 10px; object-fit: cover; display: block; border: 1px solid rgba(148, 163, 184, 0.3);
+  transition: transform 0.25s ease;
+}
+.clickable-row:hover .channel-avatar-image,
+.clickable-row:hover .channel-avatar-placeholder { transform: scale(1.1); }
+
+.stat-badge { display: inline-block; padding: 4px 10px; border-radius: 8px; font-weight: 800; font-size: 11px; }
+.badge-public { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+.badge-target { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.badge-end { background: #f3e8ff; color: #7e22ce; border: 1px solid #e9d5ff; }
+
+.badge-days { background-color: #e0f2fe; color: #0284c7; padding: 3px 10px; border-radius: 8px; font-weight: 800; font-size: 11px; display: inline-block; }
+.text-purple-badge { color: #8b5cf6; font-weight: 800; }
+.text-red-badge { color: #ef4444; font-weight: 800; }
+.text-blue-badge { color: #2563eb; font-weight: 900; }
+.badge-hide-daily { background-color: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; padding: 3px 10px; border-radius: 8px; font-weight: 800; font-size: 11px; display: inline-block; }
+
+.btn-delete-phase { background-color: #fef2f2; color: #ef4444; border: 1px solid #fca5a5; padding: 3px 14px; border-radius: 8px; font-weight: 800; font-size: 11px; cursor: pointer; transition: all 0.2s; }
+.btn-delete-phase:hover { background-color: #ef4444; color: #ffffff; }
+
+/* ==========================================================================
+   6. POPUP DIALOG, TOAST & DARK MODE
+   ========================================================================== */
+#toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999999;
+  display: flex; align-items: center; gap: 10px; padding: 12px 20px;
+  border-radius: 14px; background: #0f172a; color: #ffffff; font-weight: 700; font-size: 13px;
+  box-shadow: 0 20px 30px -5px rgba(0, 0, 0, 0.3);
+  transform: translateY(100px); opacity: 0; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+#toast.toast-show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+#toast.toast-error { background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+#toast.toast-success { background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
+
+.flatpickr-calendar { z-index: 9999999 !important; border-radius: 16px !important; }
+
+body.dark-mode {
+  --bg-main: #0f172a;
+  --bg-card: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --line: #334155;
+}
+
+body.dark-mode .sidebar { background-color: var(--bg-card); border-right-color: var(--line); }
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode .brand strong, body.dark-mode td { color: #ffffff; }
+
+body.dark-mode .daily-progress-section {
+  background: var(--bg-card); border-color: var(--line); border-left-color: #818cf8;
+}
+
+body.dark-mode .channels-panel { background-color: var(--bg-card); border-color: var(--line); }
+body.dark-mode table th { background-color: #0f172a; color: #94a3b8; border-bottom-color: var(--line); }
+body.dark-mode table td { color: #cbd5e1; border-bottom-color: var(--line); }
+body.dark-mode .clickable-row:hover { background-color: rgba(255, 255, 255, 0.04); }
+
+body.dark-mode input, body.dark-mode select {
+  background-color: #0f172a; color: #f8fafc; border-color: var(--line);
+}
+
+body.dark-mode .button.secondary, body.dark-mode .theme-toggle-btn, body.dark-mode .date-range-trigger {
+  background-color: var(--bg-card); color: #e5e7eb; border-color: var(--line);
+}
+/* ==========================================================================
+   TINH CHỈNH TÌM KIẾM & BỘ LỌC COMPACT
+   ========================================================================== */
+.filters {
+  background-color: #ffffff;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+body.dark-mode .filters {
+  background-color: #1e293b;
+  border-bottom-color: #334155;
+}
+
+.search-box input:focus {
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.filter-select-compact:focus {
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+/* ==========================================================================
+   TINH CHỈNH KHUNG DANH SÁCH & PHÂN TRANG DE SANG TRỌNG
+   ========================================================================== */
+
+/* Khung bộ lọc thoáng và chỉn chu */
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #f1f5f9;
+  flex-wrap: wrap;
+}
+
+/* Ô tìm kiếm bo tròn pill chuẩn */
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 260px;
+  max-width: 380px;
+}
+
+.search-box input {
+  width: 100%;
+  height: 38px;
+  padding-left: 36px;
+  padding-right: 14px;
+  background-color: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0f172a;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.search-box input:focus {
+  background-color: #ffffff;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.search-box .search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+/* Footer Phân trang bo góc dưới gọn gàng */
+.pagination-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+/* Dark Mode cho khu vực này */
+body.dark-mode .filters {
+  background-color: #1e293b;
+  border-bottom-color: #334155;
+}
+
+body.dark-mode .search-box input {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+body.dark-mode .pagination-footer {
+  background-color: #0f172a;
+  border-top-color: #334155;
+  color: #94a3b8;
+}
+/* ==========================================================================
+   TINH CHỈNH BỘ LỌC TÌM KIẾM (KHÔNG BỊ LỒNG BÓNG HOẶC ĐÈ KHUNG)
+   ========================================================================== */
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+/* Khung bọc icon và input */
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 260px;
+  max-width: 360px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Thẻ input duy nhất */
+.search-box input {
+  width: 100%;
+  height: 38px;
+  padding-left: 36px;
+  padding-right: 14px;
+  background-color: var(--bg-card);
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+  outline: none;
+  box-shadow: none;
+  transition: all 0.2s ease;
+}
+
+.search-box input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.search-box .search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #94a3b8;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.filter-select-compact {
+  height: 38px;
+  padding: 0 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-select-compact:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+/* ==========================================================================
+   NÚT LÀM MỚI DỮ LIỆU SANG TRỌNG & HIỆU ỨNG XOAY ICON
+   ========================================================================== */
+.btn-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  height: 34px;
+  border-radius: 99px;
+  background-color: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hiệu ứng Hover: Nổi nhẹ, viền màu tím Indigo */
+.btn-refresh:hover {
+  border-color: #4f46e5;
+  color: #4f46e5;
+  background-color: #f5f3ff;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+}
+
+.btn-refresh:active {
+  transform: translateY(0) scale(0.96);
+}
+
+/* Hiệu ứng xoay icon 🔄 khi Hover vào nút */
+.btn-refresh .refresh-icon {
+  display: inline-block;
+  font-size: 12px;
+  transition: transform 0.5s ease-in-out;
+}
+
+.btn-refresh:hover .refresh-icon {
+  transform: rotate(180deg);
+}
+
+/* Class xoay liên tục khi đang tải lại dữ liệu */
+.btn-refresh.loading .refresh-icon {
+  animation: spinSlow 0.8s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Dark mode cho nút Làm mới dữ liệu */
+body.dark-mode .btn-refresh {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+body.dark-mode .btn-refresh:hover {
+  border-color: #818cf8;
+  color: #818cf8;
+  background-color: #0f172a;
+}
+/* ==========================================================================
+   TINH CHỈNH SIDEBAR CHUẨN SAAS DASHBOARD
+   ========================================================================== */
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  width: 260px;
+  height: 100vh;
+  padding: 24px 16px;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 24px;
+  border-bottom: 1px solid #f1f5f9;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+}
+
+.brand strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.3px;
+}
+
+.brand small {
+  display: block;
+  margin-top: 2px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.nav-label {
+  margin: 24px 12px 10px;
+  color: #94a3b8;
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: #475569;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-item:hover {
+  background: #f8fafc;
+  color: #4f46e5;
+  transform: translateX(3px);
+}
+
+.nav-item.active {
+  background: #eeeafe;
+  color: #4f46e5;
+  box-shadow: inset 0 0 0 1px rgba(79, 70, 229, 0.15);
+}
+
+/* Ẩn hoàn toàn khối empty-state cũ */
+.empty-state {
+  display: none !important;
+}
+
+/* Dark mode Sidebar */
+body.dark-mode .sidebar {
+  background: #1e293b;
+  border-right-color: #334155;
+}
+
+body.dark-mode .brand {
+  border-bottom-color: #334155;
+}
+
+body.dark-mode .nav-item {
+  color: #94a3b8;
+}
+
+body.dark-mode .nav-item:hover {
+  background: #0f172a;
+  color: #818cf8;
+}
+
+body.dark-mode .nav-item.active {
+  background: rgba(129, 140, 248, 0.15);
+  color: #818cf8;
+}
+/* ==========================================================================
+   TINH CHỈNH TOPBAR TEAM SOL & HIỆU ỨNG HOVER MODERN
+   ========================================================================== */
+.user-badge-container {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.user-badge-container:hover {
+  border-color: #818cf8;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.08);
+}
+
+.btn-logout-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-logout-compact:hover {
+  transform: translateY(-1px);
+}
+
+/* Card nhân sự hiệu ứng nổi 3D khi rê chuột */
+.staff-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.staff-card:hover {
+  transform: translateY(-4px);
+  border-color: #6366f1;
+  box-shadow: 0 16px 32px -8px rgba(79, 70, 229, 0.12);
+}
+/* ==========================================================================
+   SỬA LỖI CHẾ ĐỘ TỐI (DARK MODE) TOÀN MÀN HÌNH
+   ========================================================================== */
+
+/* Nền toàn màn hình khi bật Dark Mode */
+html.dark,
+body.dark,
+body.dark-mode {
+  background-color: #090d16 !important;
+  color: #f8fafc !important;
+}
+
+/* Thẻ nhân sự trong Dark Mode */
+html.dark .team-card,
+body.dark-mode .team-card {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+/* Màu chữ tiêu đề H1 và văn bản trong Dark Mode */
+html.dark h1,
+body.dark-mode h1 {
+  color: #ffffff !important;
+}
+
+html.dark h3,
+body.dark-mode h3 {
+  color: #f8fafc !important;
+}
+
+html.dark p,
+body.dark-mode p {
+  color: #94a3b8 !important;
+}
+
+/* Badge thông tin user đăng nhập & Nút bấm */
+html.dark .user-profile-badge,
+html.dark .theme-toggle-btn,
+body.dark-mode .user-profile-badge,
+body.dark-mode .theme-toggle-btn {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+/* ==========================================
+   TỐI ƯU MOBILE RESPONSIVE
+   ========================================== */
+@media (max-width: 640px) {
+  /* Tăng diện tích va chạm ngón tay cho nút bấm */
+  button, a.button, label.cursor-pointer {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Card nhân sự rút gọn khoảng cách lề trên điện thoại */
+  .team-card {
+    padding: 1rem !important;
+    gap: 0.75rem !important;
+  }
+
+  /* Ảnh avatar trên thẻ card thu nhỏ 16x16 cho vừa mắt màn hình nhỏ */
+  .team-card img {
+    width: 4rem !important;
+    height: 4rem !important;
+  }
+}
+/* Ép màu tên user đăng nhập luôn hiển thị nổi bật ở Chế độ tối */
+html.dark #userNameHeader,
+body.dark #userNameHeader,
+body.dark-mode #userNameHeader {
+  color: #ffffff !important;
+}
+/* Hiệu ứng Đổ bóng phát sáng (Glow shadow) khi hover vào Card */
+.team-card {
+  will-change: transform, box-shadow;
+}
+
+html.dark .team-card:hover,
+body.dark .team-card:hover {
+  box-shadow: 0 20px 30px -10px rgba(79, 70, 229, 0.25) !important;
+  background-color: #131c2e !important;
+}
+/* Hiệu ứng Đổ bóng phát sáng Indigo xanh tím */
+.team-card {
+  will-change: transform, box-shadow;
+}
+
+.team-card:hover {
+  box-shadow: 0 20px 35px -10px rgba(99, 102, 241, 0.3) !important;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@keyframes rowEntrance {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .animated-row {
+    animation: rowEntrance 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Hiệu ứng Hover hàng trong bảng */
+  .clickable-row {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+
+  .clickable-row:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px -4px rgba(99, 102, 241, 0.12), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+    background-color: rgba(248, 250, 252, 0.95) !important;
+    z-index: 10;
+  }
+
+  .dark .clickable-row:hover {
+    background-color: rgba(30, 41, 59, 0.8) !important;
+    box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Biểu tượng Cảnh báo Cột STT nhấp nháy tinh tế */
+  @keyframes pulseWarning {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.08); opacity: 0.85; }
+  }
+
+  .warning-stt-badge {
+    animation: pulseWarning 2s infinite ease-in-out;
+    transition: all 0.2s ease;
+  }
+
+  .warning-stt-badge:hover {
+    transform: scale(1.15) !important;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+  }
+
+  /* Hover hiệu ứng Badge & Checklist */
+  .badge-hide-daily, .stat-badge {
+    transition: all 0.2s ease;
+  }
+
+  .badge-hide-daily:hover, .stat-badge:hover {
+    transform: scale(1.05);
+  }
+
+  .checklist-item {
+    transition: all 0.2s ease;
+    padding: 3px 8px;
+    border-radius: 8px;
+  }
+
+  .checklist-item:hover {
+    background-color: rgba(99, 102, 241, 0.08);
+    transform: translateY(-1px);
+  }
+  /* ==========================================================================
+   TINH CHỈNH DARK MODE SANG TRỌNG & TỰ NHIÊN (PIN MEDIA DARK WORKSPACE)
+   ========================================================================== */
+
+/* 1. Nền tổng thể mềm mại (Màu Slate/Zinc chuẩn Tailwind) */
+body.dark, body.dark-mode {
+  background-color: #0b0f19 !important; /* Đen xanh đầm mắt, không dùng #000 tuyền */
+  color: #f1f5f9 !important;
+}
+
+/* 2. Sidebar & Topbar */
+.dark .sidebar, body.dark-mode .sidebar {
+  background-color: #111827 !important;
+  border-right-color: #1e293b !important;
+}
+
+.dark .brand, body.dark-mode .brand {
+  color: #ffffff !important;
+}
+
+.dark .nav-item, body.dark-mode .nav-item {
+  color: #94a3b8 !important;
+}
+
+.dark .nav-item.active, body.dark-mode .nav-item.active {
+  background: rgba(99, 102, 241, 0.15) !important;
+  color: #818cf8 !important;
+  border-left: 3px solid #6366f1 !important;
+}
+
+/* 3. Panel Container & Khung Bảng (Glassmorphic Effect) */
+.dark .daily-progress-section,
+.dark .channels-panel,
+body.dark-mode .daily-progress-section,
+body.dark-mode .channels-panel {
+  background-color: #111827 !important;
+  border: 1px solid #1e293b !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 4. Định dạng Bảng dữ liệu */
+.dark table, body.dark-mode table {
+  color: #e2e8f0 !important;
+}
+
+.dark thead tr, body.dark-mode thead tr {
+  background-color: #1e293b/50 !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+.dark th, body.dark-mode th {
+  color: #94a3b8 !important;
+  font-weight: 800 !important;
+}
+
+.dark tbody tr, body.dark-mode tbody tr {
+  border-bottom: 1px solid #1e293b !important;
+}
+
+/* Hover dòng trong bảng ở Dark Mode */
+.dark .clickable-row:hover, body.dark-mode .clickable-row:hover {
+  background-color: #1e293b !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark .channel-title-link, body.dark-mode .channel-title-link {
+  color: #f8fafc !important;
+}
+
+.dark .channel-title-link:hover, body.dark-mode .channel-title-link:hover {
+  color: #818cf8 !important;
+}
+
+/* 5. Bộ lọc & Khung Tìm Kiếm (Input & Selects) */
+.dark input[type="text"],
+.dark input[type="number"],
+.dark select,
+body.dark-mode input[type="text"],
+body.dark-mode input[type="number"],
+body.dark-mode select {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+.dark input:focus, .dark select:focus,
+body.dark-mode input:focus, body.dark-mode select:focus {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25) !important;
+}
+
+.dark .search-box, body.dark-mode .search-box {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+/* 6. Màn hình Modal Popups */
+.dark .modal-container,
+.dark #channelModal > div,
+.dark #historyDialog > div,
+body.dark-mode #historyDialog > div {
+  background-color: #0f172a !important;
+  border-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+.dark #phaseForm, body.dark-mode #phaseForm {
+  background-color: #1e293b/60 !important;
+  border-color: #334155 !important;
+}
+
+/* 7. Nút bấm & Badges */
+.dark .date-range-trigger, body.dark-mode .date-range-trigger {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+.dark .date-picker-popover, body.dark-mode .date-picker-popover {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.6) !important;
+}
+
+.dark .btn-chip, body.dark-mode .btn-chip {
+  background-color: #1e293b !important;
+  color: #94a3b8 !important;
+  border-color: #334155 !important;
+}
+
+.dark .btn-chip.active, body.dark-mode .btn-chip.active {
+  background-color: #4f46e5 !important;
+  color: #ffffff !important;
+}
+
+/* Biểu tượng Cảnh báo Cột STT nhấp nháy sáng dịu trong đêm */
+.dark .warning-stt-badge, body.dark-mode .warning-stt-badge {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fbbf24 !important;
+  border-color: rgba(245, 158, 11, 0.4) !important;
+}
+/* Sửa lịch Flatpickr chuẩn Dark Mode */
+.dark .flatpickr-calendar, 
+body.dark-mode .flatpickr-calendar {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.7) !important;
+}
+
+.dark .flatpickr-day, 
+body.dark-mode .flatpickr-day {
+  color: #e2e8f0 !important;
+}
+
+.dark .flatpickr-day.selected, 
+body.dark-mode .flatpickr-day.selected {
+  background: #4f46e5 !important;
+  border-color: #4f46e5 !important;
+}
+
+.dark .flatpickr-months .flatpickr-month, 
+body.dark-mode .flatpickr-months .flatpickr-month {
+  color: #f8fafc !important;
+  fill: #f8fafc !important;
+}
+/* ==========================================================================
+   FIX LỖI CHÌM MÀU TRONG DARK MODE (TOPBAR USER BADGE & TÊN KÊNH)
+   ========================================================================== */
+
+/* 1. Sửa màu Tên Kênh trong Bảng (Luôn sáng trắng ở Dark Mode) */
+.dark .daily-progress-section strong,
+.dark .channels-panel strong,
+.dark .clickable-row strong,
+body.dark-mode .daily-progress-section strong,
+body.dark-mode .channels-panel strong,
+body.dark-mode .clickable-row strong {
+  color: #f8fafc !important; /* Chữ trắng sáng rõ nét */
+}
+
+/* Subtitle chữ Staff & giờ đăng */
+.dark .clickable-row small,
+body.dark-mode .clickable-row small {
+  color: #94a3b8 !important; /* Chữ xám sáng dịu */
+}
+
+/* 2. Sửa Khung User Badge ở Topbar (Đồng bộ nền tối sang trọng) */
+.dark .user-badge-container,
+body.dark-mode .user-badge-container {
+  background-color: #1e293b !important; /* Chuyển từ nền trắng sang nền xám tối */
+  border-color: #334155 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Tên User & Tag ADMIN/STAFF ở Topbar */
+.dark #userNameHeader,
+body.dark-mode #userNameHeader {
+  color: #ffffff !important; /* Tên màu trắng */
+}
+
+.dark #userRoleTag,
+body.dark-mode #userRoleTag {
+  color: #a855f7 !important; /* Tag ADMIN màu tím Neon nổi bật */
+}
+
+/* Nút Đăng xuất ở Topbar */
+.dark .btn-logout-compact,
+body.dark-mode .btn-logout-compact {
+  background-color: #0f172a !important;
+  color: #cbd5e1 !important;
+  border: 1px solid #334155 !important;
+}
+
+.dark .btn-logout-compact:hover,
+body.dark-mode .btn-logout-compact:hover {
+  background-color: #991b1b !important;
+  color: #ffffff !important;
+  border-color: #ef4444 !important;
+}
+/* ==========================================================================
+   TINH CHỈNH BẢNG CHỌN NGÀY FLATPICKR CHO DARK MODE (SANG TRỌNG & RÕ NÉT)
+   ========================================================================== */
+
+/* 1. Nền tổng thể Popup Lịch & Viền */
+.dark .flatpickr-calendar, 
+body.dark-mode .flatpickr-calendar {
+  background: #0f172a !important; /* Nền xanh xám đầm mắt */
+  border: 1px solid #334155 !important;
+  box-shadow: 0 20px 30px -5px rgba(0, 0, 0, 0.7), 0 0 15px rgba(99, 102, 241, 0.15) !important;
+  border-radius: 16px !important;
+  padding: 8px !important;
+}
+
+/* 2. Mũi tên nhọn chỉ ô input */
+.dark .flatpickr-calendar.arrowTop:before,
+.dark .flatpickr-calendar.arrowTop:after,
+body.dark-mode .flatpickr-calendar.arrowTop:before,
+body.dark-mode .flatpickr-calendar.arrowTop:after {
+  border-bottom-color: #0f172a !important;
+}
+
+/* 3. Header Lịch & Nút Mũi Tên qua lại tháng */
+.dark .flatpickr-months, body.dark-mode .flatpickr-months {
+  background: transparent !important;
+  padding-bottom: 6px !important;
+}
+
+.dark .flatpickr-months .flatpickr-prev-month,
+.dark .flatpickr-months .flatpickr-next-month,
+body.dark-mode .flatpickr-months .flatpickr-prev-month,
+body.dark-mode .flatpickr-months .flatpickr-next-month {
+  color: #94a3b8 !important;
+  fill: #94a3b8 !important;
+  padding: 10px !important;
+}
+
+.dark .flatpickr-months .flatpickr-prev-month:hover svg,
+.dark .flatpickr-months .flatpickr-next-month:hover svg,
+body.dark-mode .flatpickr-months .flatpickr-prev-month:hover svg,
+body.dark-mode .flatpickr-months .flatpickr-next-month:hover svg {
+  fill: #818cf8 !important; /* Phóng sáng mũi tên khi hover */
+}
+
+/* Dropdown Chọn Tháng & Năm */
+.dark .flatpickr-current-month, 
+body.dark-mode .flatpickr-current-month {
+  color: #f8fafc !important;
+  font-weight: 800 !important;
+}
+
+.dark .flatpickr-current-month .flatpickr-monthDropdown-months,
+body.dark-mode .flatpickr-current-month .flatpickr-monthDropdown-months {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border-radius: 8px !important;
+  padding: 2px 8px !important;
+  border: 1px solid #334155 !important;
+}
+
+/* 4. Hàng Thứ Trong Tuần (T2, T3, T4, T5, T6, T7, CN) - SỬA LỖI CHÌM MÀU */
+.dark span.flatpickr-weekday, 
+body.dark-mode span.flatpickr-weekday {
+  color: #818cf8 !important; /* Chuyển sang màu xanh tím Indigo sáng rõ */
+  font-weight: 800 !important;
+  font-size: 11px !important;
+}
+
+/* 5. Các Ngày Trong Tháng */
+.dark .flatpickr-day, 
+body.dark-mode .flatpickr-day {
+  color: #e2e8f0 !important; /* Chữ ngày trắng sáng */
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  transition: all 0.15s ease !important;
+}
+
+/* Hover từng ngày */
+.dark .flatpickr-day:hover, 
+body.dark-mode .flatpickr-day:hover {
+  background: #1e293b !important;
+  color: #6366f1 !important;
+}
+
+/* Các ngày của Tháng Trước / Tháng Sau (Nền mờ để phân biệt) */
+.dark .flatpickr-day.prevMonthDay,
+.dark .flatpickr-day.nextMonthDay,
+body.dark-mode .flatpickr-day.prevMonthDay,
+body.dark-mode .flatpickr-day.nextMonthDay {
+  color: #475569 !important; /* Màu xám tối hẳn */
+  font-weight: 400 !important;
+}
+
+/* 6. Ngày Đang Được Chọn (Selected Day) */
+.dark .flatpickr-day.selected, 
+body.dark-mode .flatpickr-day.selected {
+  background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4) !important; /* Hiệu ứng Neon Glow */
+}
+
+/* 7. Ngày Hôm Nay (Today) */
+.dark .flatpickr-day.today, 
+body.dark-mode .flatpickr-day.today {
+  border-color: #6366f1 !important;
+  color: #818cf8 !important;
+}
+/* ==========================================================================
+   ĐỒNG BỘ CHUẨN 2 CHẾ ĐỘ SÁNG / TỐI (LIGHT & DARK WORKSPACE)
+   ========================================================================== */
+
+/* --- 1. CHẾ ĐỘ SÁNG (LIGHT MODE) --- */
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* Nền Modal & Card ở chế độ sáng */
+.modal-box,
+#channelModal > div,
+#historyDialog > div {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #e2e8f0;
+}
+
+/* --- 2. CHẾ ĐỘ TỐI (DARK MODE) --- */
+body.dark, body.dark-mode {
+  background-color: #0b0f19 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Sidebar & Containers */
+.dark .sidebar, body.dark-mode .sidebar {
+  background-color: #111827 !important;
+  border-right-color: #1e293b !important;
+}
+
+.dark .daily-progress-section,
+.dark .channels-panel,
+body.dark-mode .daily-progress-section,
+body.dark-mode .channels-panel {
+  background-color: #111827 !important;
+  border-color: #1e293b !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Bảng dữ liệu ở Chế độ tối */
+.dark table, body.dark-mode table {
+  color: #e2e8f0 !important;
+}
+
+.dark thead tr, body.dark-mode thead tr {
+  background-color: #1e293b !important;
+  border-bottom-color: #334155 !important;
+}
+
+.dark th, body.dark-mode th {
+  color: #94a3b8 !important;
+}
+
+.dark tbody tr, body.dark-mode tbody tr {
+  border-bottom-color: #1e293b !important;
+}
+
+.dark .clickable-row:hover, body.dark-mode .clickable-row:hover {
+  background-color: #1e293b !important;
+}
+
+.dark .clickable-row strong,
+body.dark-mode .clickable-row strong {
+  color: #f8fafc !important; /* Tên kênh màu trắng ở Dark Mode */
+}
+
+/* Khung Topbar User Badge */
+.dark .user-badge-container, body.dark-mode .user-badge-container {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+.dark #userNameHeader, body.dark-mode #userNameHeader {
+  color: #ffffff !important;
+}
+
+/* Popup Modals ở Chế độ tối */
+.dark #channelModal > div,
+.dark #historyDialog > div,
+body.dark-mode #channelModal > div,
+body.dark-mode #historyDialog > div {
+  background-color: #0f172a !important;
+  border-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+.dark #phaseForm, body.dark-mode #phaseForm {
+  background-color: rgba(30, 41, 59, 0.5) !important;
+  border-color: #334155 !important;
+}
+
+/* Ô nhập liệu Input/Select ở Chế độ tối */
+.dark input[type="text"],
+.dark input[type="number"],
+.dark select,
+body.dark-mode input[type="text"],
+body.dark-mode input[type="number"],
+body.dark-mode select {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #ffffff !important;
+}
+
+/* Đồng bộ Flatpickr Lịch chọn ngày linh hoạt 2 chế độ */
+.flatpickr-calendar {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1) !important;
+}
+
+html.dark .flatpickr-calendar,
+body.dark .flatpickr-calendar {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 20px 30px -5px rgba(0, 0, 0, 0.7) !important;
+}
+
+html.dark span.flatpickr-weekday,
+body.dark span.flatpickr-weekday {
+  color: #818cf8 !important;
+}
+
+html.dark .flatpickr-day,
+body.dark .flatpickr-day {
+  color: #e2e8f0 !important;
+}

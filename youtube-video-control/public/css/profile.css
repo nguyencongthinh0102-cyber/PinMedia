@@ -1,0 +1,343 @@
+/* ==========================================================================
+   DROPDOWN PROFILE CARD STYLES
+   ========================================================================== */
+#profileCardPopover {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  z-index: 999999;
+}
+
+#profileCardPopover .card {
+  position: relative;
+  width: 260px;
+  background: #18181b;
+  border-radius: 16px;
+  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  animation: popoverDropdown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popoverDropdown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#profileCardPopover .close-card-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+  border: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+}
+
+#profileCardPopover .close-card-btn:hover {
+  background: #ef4444;
+}
+
+#profileCardPopover .ds-top {
+  width: 100%;
+  height: 65px;
+  background: linear-gradient(135deg, #e11d48, #be123c);
+}
+
+#profileCardPopover .avatar-holder {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #18181b;
+  background: #09090b;
+  overflow: hidden;
+  z-index: 2;
+}
+
+#profileCardPopover .avatar-holder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#profileCardPopover .name {
+  margin-top: 36px;
+  text-align: center;
+  padding: 0 12px;
+}
+
+#profileCardPopover .name a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 15px;
+  display: block;
+}
+
+#profileCardPopover .name h6 {
+  color: #a1a1aa;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+#profileCardPopover .button {
+  text-align: center;
+  margin-top: 10px;
+}
+
+#profileCardPopover .button a.logout-btn {
+  padding: 5px 16px;
+  border-radius: 99px;
+  color: #ffffff;
+  background: #ef4444;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-block;
+  transition: all 0.2s;
+  border: none;
+}
+
+#profileCardPopover .button a.logout-btn:hover {
+  background: #dc2626;
+}
+
+#profileCardPopover .ds-info {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 14px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+#profileCardPopover .ds-info .ds {
+  text-align: center;
+}
+
+#profileCardPopover .ds-info .ds h6 {
+  text-transform: uppercase;
+  color: #f43f5e;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+#profileCardPopover .ds-info .ds p {
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+#profileCardPopover .ds-skill {
+  padding: 12px 16px 16px;
+}
+
+#profileCardPopover .ds-skill > h6 {
+  margin-bottom: 8px;
+  font-weight: 800;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #f43f5e;
+}
+
+#profileCardPopover .ds-skill .skill {
+  margin-bottom: 6px;
+}
+
+#profileCardPopover .ds-skill .skill h6 {
+  font-weight: 500;
+  font-size: 9px;
+  margin-bottom: 3px;
+  color: #d4d4d8;
+  display: flex;
+  justify-content: space-between;
+}
+
+#profileCardPopover .ds-skill .skill .bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#profileCardPopover .ds-skill .skill .bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f43f5e, #be123c);
+  border-radius: 2px;
+}
+/* ==========================================================================
+   DROPDOWN PROFILE CARD STYLES (MODERN DARK THEME)
+   ========================================================================== */
+#profileCardPopover {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  z-index: 999999;
+}
+
+#profileCardPopover .card {
+  position: relative;
+  width: 250px;
+  background: #0f172a;
+  border-radius: 18px;
+  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  animation: popoverDropdown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popoverDropdown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#profileCardPopover .close-card-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  color: #94a3b8;
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s;
+}
+
+#profileCardPopover .close-card-btn:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+#profileCardPopover .ds-top {
+  width: 100%;
+  height: 70px;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+}
+
+#profileCardPopover .avatar-holder {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #0f172a;
+  background: #1e293b;
+  overflow: hidden;
+  z-index: 2;
+}
+
+#profileCardPopover .avatar-holder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#profileCardPopover .name {
+  margin-top: 38px;
+  text-align: center;
+  padding: 0 12px;
+}
+
+#profileCardPopover .name a {
+  color: #f8fafc;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 16px;
+  display: block;
+}
+
+#profileCardPopover .name h6 {
+  color: #94a3b8;
+  font-size: 11px;
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+#profileCardPopover .ds-info {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 16px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+#profileCardPopover .ds-info .ds {
+  text-align: center;
+}
+
+#profileCardPopover .ds-info .ds h6 {
+  text-transform: uppercase;
+  color: #818cf8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+#profileCardPopover .ds-info .ds p {
+  font-size: 13px;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-top: 2px;
+}
+
+#profileCardPopover .button-footer {
+  text-align: center;
+  padding: 10px 12px;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+#profileCardPopover .button-footer a.logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 8px;
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+#profileCardPopover .button-footer a.logout-btn:hover {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+}
